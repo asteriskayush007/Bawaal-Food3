@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  --color-beige: #f5e3cd;
+  --color-red: #f91814;
+  --color-white: #ffffff;
+  --color-black: #1b1b1b;
+  --color-mustard: #ffd750;
+  --color-mustard-dark: #f4a804;
+  --color-burgundy: #4c0016;
+  --color-greens: #60a905;
+  --color-roast: #662c00;
+
+  --font-mouse: "Mouse Memoirs", sans-serif;
+  --font-modak: "Modak", cursive;
+}
+
+@layer base {
+  :root {
+    --beige: #f5e3cd;
+    --red: #f91814;
+    --white: #ffffff;
+    --black: #1b1b1b;
+    --mustard: #ffd750;
+    --mustard-dark: #f4a804;
+  }
+
+  html {
+    background-color: var(--beige);
+    color: var(--black);
+    font-family: var(--font-mouse);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--beige);
+    color: var(--black);
+    overflow-x: hidden;
+    margin: 0;
+  }
+
+  ::selection {
+    background-color: var(--red);
+    color: var(--beige);
+  }
+}
+
+@media (pointer: fine) and (min-width: 768px) {
+  body,
+  a,
+  button {
+    cursor: none !important;
+  }
+}
+
+/* Crav-inspired Display Typography Scale */
+.heading600 {
+  font-family: var(--font-modak);
+  font-size: 21.5vw;
+  line-height: 0.84;
+  letter-spacing: -0.01em;
+}
+
+.heading300 {
+  font-family: var(--font-mouse);
+  font-size: 14vw;
+  line-height: 0.82;
+  letter-spacing: 0.01em;
+}
+
+.heading180 {
+  font-family: var(--font-mouse);
+  font-size: 8.2vw;
+  line-height: 0.9;
+}
+
+.text60 {
+  font-family: var(--font-mouse);
+  font-size: 2.6vw;
+  line-height: 1.04;
+}
+
+.text40 {
+  font-family: var(--font-mouse);
+  font-size: 1.65vw;
+  line-height: 1.24;
+  letter-spacing: 0.015em;
+}
+
+@media (max-width: 767px) {
+  .heading600 {
+    font-size: 22vw;
+    line-height: 0.9;
+  }
+  .heading300 {
+    font-size: 15vw;
+    line-height: 0.88;
+  }
+  .heading180 {
+    font-size: 12.5vw;
+    line-height: 0.95;
+  }
+  .text60 {
+    font-size: 5.5vw;
+    line-height: 1.08;
+  }
+  .text40 {
+    font-size: 4.5vw;
+    line-height: 1.25;
+  }
+}
+
+/* Signature Painted White Stroke Effects */
+.text-stroke-180 {
+  -webkit-text-stroke: 1vw #ffffff;
+  paint-order: stroke fill;
+}
+
+.text-stroke-180-mustard {
+  -webkit-text-stroke: 1vw rgba(244, 168, 4, 0.35);
+  paint-order: stroke fill;
+}
+
+.text-stroke-small {
+  -webkit-text-stroke: 5px #ffffff;
+  paint-order: stroke fill;
+}
+
+.text-stroke-footer {
+  -webkit-text-stroke: 1.5vw #ffffff;
+  paint-order: stroke fill;
+}
+
+@media (max-width: 767px) {
+  .text-stroke-180 {
+    -webkit-text-stroke: 2vw #ffffff;
+  }
+  .text-stroke-180-mustard {
+    -webkit-text-stroke: 2vw rgba(244, 168, 4, 0.35);
+  }
+  .text-stroke-small {
+    -webkit-text-stroke: 4px #ffffff;
+  }
+  .text-stroke-footer {
+    -webkit-text-stroke: 2.2vw #ffffff;
+  }
+}
+
+/* Iconic Red & White Checkered Band for Menu Cards */
+.checkered-band {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, #f91814 25%, transparent 25%),
+    linear-gradient(-45deg, #f91814 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #f91814 75%),
+    linear-gradient(-45deg, transparent 75%, #f91814 75%);
+  background-size: 40px 40px;
+  background-position: 0 0, 0 20px, 20px -20px, -20px 0;
+}
+
+@media (max-width: 767px) {
+  .checkered-band {
+    background-size: 30px 30px;
+    background-position: 0 0, 0 15px, 15px -15px, -15px 0;
+  }
+}
+
+/* Peelable Sticker Hover Interaction */
+.sticker-peel {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease;
+  filter: drop-shadow(0 0.45vw 0.8vw rgba(27, 27, 27, 0.14));
+}
+
+.sticker-peel:hover {
+  transform: scale(1.09) rotate(-4deg) translateY(-3px);
+  filter: drop-shadow(0 0.85vw 1.3vw rgba(27, 27, 27, 0.24));
+}
+
+/* Product Card Spring Image Hover */
+.product-card-img {
+  transition: transform 0.65s cubic-bezier(0.5, 1.45, 0.2, 1);
+}
+
+.group:hover .product-card-img {
+  transform: scale(1.07) translateY(-6px) rotate(-1.5deg);
+}
+
+/* Lenis smooth scroll helpers */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
